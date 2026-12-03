@@ -1,8 +1,8 @@
 class DucktermWeb < Formula
   desc "Standalone browser terminal — SolidJS SPA + Node bridge (pure Node.js)"
   homepage "https://github.com/ducksee/DuckTerm"
-  url "https://github.com/ducksee/duckterm-web-releases/releases/download/v0.2.12/duckterm-web-v0.2.12-tiny.tar.gz"
-  sha256 "3f3aa7e367d9e10de4704aee831a7e7144adf8e93a7459e30dcc1e204ba5b554"
+  url "https://github.com/ducksee/duckterm-web-releases/releases/download/v0.2.13/duckterm-web-v0.2.13-tiny.tar.gz"
+  sha256 "87e8309e8f207e34a1ccd9a6e4ec1c955dd409e51fa5c86547ff8c0ffbf8c139"
   license :cannot_represent # proprietary (see package LICENSE)
 
   # Runtime commands executed by the packaged Node bridge. Keep tmux/OpenSSL
