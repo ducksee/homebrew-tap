@@ -13,26 +13,26 @@
 class DucktermHookd < Formula
   desc "Connect supported coding agents to the DuckTerm mobile app"
   homepage "https://github.com/ducksee/duckterm-hookd-releases"
-  version "0.5.21"
+  version "0.5.22"
   license :cannot_represent # proprietary (see package LICENSE)
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/ducksee/duckterm-hookd-releases/releases/download/v#{version}/duckterm-hookd_darwin-arm64.tar.gz"
-      sha256 "f5a32de147c4d644a568adc8c708e2405a3bf4b0fc8635eee5657f04f937be7b"
+      sha256 "de87fc37eb933960655a6270edfcf47f2acb01c470f191998a6b696a94481071"
     else
       url "https://github.com/ducksee/duckterm-hookd-releases/releases/download/v#{version}/duckterm-hookd_darwin-amd64.tar.gz"
-      sha256 "9a986d3ee0123ff29c603717411f447b748084ab4e0c2931926a74dfdc0775b4"
+      sha256 "7253344bb326592f630b8287598d4c3701ff9b5b369a92fa052cf5df02c1b41a"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
       url "https://github.com/ducksee/duckterm-hookd-releases/releases/download/v#{version}/duckterm-hookd_linux-arm64.tar.gz"
-      sha256 "2f1dbea4509769adb523fbc69c4fdb21f11697df33a3d9c1e68c13b67ad3a6e5"
+      sha256 "ad409f02eb838a196d758e99cf396ade0c8c3cf1bec0e3bc2d8dd61cb1cb52aa"
     else
       url "https://github.com/ducksee/duckterm-hookd-releases/releases/download/v#{version}/duckterm-hookd_linux-amd64.tar.gz"
-      sha256 "7731d1e45fe4703440c022cd4c0d0ac774b32669aec1c23e8470a34234a58b11"
+      sha256 "06b24bac146bb571f209cee316748a3cab361caa858e053f147898b7be97908e"
     end
   end
 
@@ -40,15 +40,8 @@ class DucktermHookd < Formula
     bin.install "duckterm-hookd"
     bin.install_symlink "duckterm-hookd" => "dhook"
     libexec.install "duckterm-hookd-web.tar.gz" if File.exist?("duckterm-hookd-web.tar.gz")
-  end
-
-  def post_install
-    bundled_ui = libexec/"duckterm-hookd-web.tar.gz"
-    return unless bundled_ui.exist?
-
-    system bin/"duckterm-hookd", "ui", "bootstrap", bundled_ui
-  rescue StandardError => e
-    opoo "Bundled Hookd Web UI was not installed: #{e}. Run `duckterm-hookd ui upgrade` to repair it."
+    # setup installs this archive after pairing. Homebrew's post_install sandbox
+    # cannot create ~/.duckterm, so the formula does not run `ui bootstrap` here.
   end
 
   def caveats
@@ -58,10 +51,14 @@ class DucktermHookd < Formula
           1. Open DuckTerm on iOS or Android → Settings → Agent notifications.
           2. Run:
                #{opt_bin}/duckterm-hookd setup --qr
+               brew services start duckterm-hookd
           3. In the app, open Agent notifications → Verify.
 
-        This pairs the machine, connects supported coding agents, and starts the
-        background service. Running it again keeps the existing pairing.
+        Setup pairs the machine and connects supported coding agents. The
+        following `brew services start` registers the login service. Keep that
+        command on its own line: setup can finish pairing and still exit
+        non-zero, so an `&&` chain would skip the start. Running setup again
+        keeps the existing pairing.
 
         Check setup health anytime:
           #{opt_bin}/duckterm-hookd status
