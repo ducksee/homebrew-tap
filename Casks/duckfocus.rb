@@ -12,8 +12,7 @@ cask "duckfocus" do
   version "1.0.0"
   sha256 "1759eeffac4bc830c64d5ea9f534eabc62f3cf883c37e8e8d71fea65664ba31e"
 
-  url "https://github.com/ducksee/duckfocus-releases/releases/download/v#{version}/DuckFocus-#{version}.dmg",
-      verified: "github.com/ducksee/duckfocus-releases/"
+  url "https://github.com/ducksee/duckfocus-releases/releases/download/v#{version}/DuckFocus-#{version}.dmg"
   name "DuckFocus"
   desc "Auto-hide inactive macOS apps with per-app timers, Focus Mode, and zero permissions"
   homepage "https://github.com/ducksee/duckfocus-releases"
@@ -23,7 +22,7 @@ cask "duckfocus" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "DuckFocus.app"
 
