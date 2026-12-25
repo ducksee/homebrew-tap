@@ -47,3 +47,15 @@ Persistent LAN/HTTPS:
 duckterm-web config --lan --reload
 duckterm-web status
 ```
+
+## DuckFocus
+
+Auto-hide inactive macOS apps with per-app timers, Focus Mode, multi-display
+exemptions, and zero sensitive permissions:
+
+```sh
+brew install --cask ducksee/tap/duckfocus
+```
+
+See [duckfocus-releases](https://github.com/ducksee/duckfocus-releases#readme) for
+screenshots, notarization verification, and release notes.
